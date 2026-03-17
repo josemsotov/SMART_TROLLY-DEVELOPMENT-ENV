@@ -1,0 +1,50 @@
+# System files
+.bash_history
+.bash_logout
+.bashrc
+.profile
+.sudo_as_admin_successful
+.motd_shown
+.landscape/
+.cache/
+.config/
+.local/
+.ssh/
+.vscode-server/
+.copilot/
+.claude/
+.claude.json
+.claude.json.backup
+
+# ROS files
+.ros/
+.rviz2/
+.gz/
+.sdformat/
+
+# Build artifacts
+build/
+install/
+log/
+*.pyc
+__pycache__/
+
+# Large files
+*.img
+*.img.xz
+*.iso
+*.tar.gz
+*.zip
+
+# Arduino
+.arduino15/
+
+# .NET
+.dotnet/
+
+# Git
+.gitconfig
+
+# PDF and graph files (generated)
+*.pdf
+frames_*.gv

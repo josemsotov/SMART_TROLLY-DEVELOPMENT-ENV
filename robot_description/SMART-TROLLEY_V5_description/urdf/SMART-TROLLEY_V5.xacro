@@ -1,0 +1,142 @@
+<?xml version="1.0" ?>
+<robot name="SMART-TROLLEY_V5" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find SMART-TROLLEY_V5_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find SMART-TROLLEY_V5_description)/urdf/SMART-TROLLEY_V5.trans" />
+<xacro:include filename="$(find SMART-TROLLEY_V5_description)/urdf/SMART-TROLLEY_V5.gazebo" />
+<!--   base_LINK   -->
+<link name="base_link">
+</link>
+<joint name="joint-chassis_to_base_link" type="fixed">
+  <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="chassis"/>
+</joint>
+<!--   chassis   -->
+<link name="chassis">
+  <inertial>
+    <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    <mass value="15.301423218521133"/>
+    <inertia ixx="0.32146" iyy="0.643206" izz="0.425001" ixy="0.0" iyz="0.0" ixz="-0.093795"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://SMART-TROLLEY_V5_description/meshes/chassis.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://SMART-TROLLEY_V5_description/meshes/chassis.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+<!--   left_wheel   -->
+<link name="left_wheel">
+  <inertial>
+    <origin xyz="0.0 0.24 0.1" rpy="${pi/2} 0 0"/>
+    <mass value="1.3312484882428828"/>
+    <inertia ixx="0.003087" iyy="0.005539" izz="0.003087" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 0.24 0.1" rpy="${pi/2} 0 0"/>
+    <geometry>
+      <mesh filename="package://SMART-TROLLEY_V5_description/meshes/left_wheel_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="black"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 0.24 0.1" rpy="${pi/2} 0 0"/>
+    <geometry>
+      <mesh filename="package://SMART-TROLLEY_V5_description/meshes/left_wheel_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+<joint name="joint_lh" type="continuous">
+  <origin xyz="-0.0 -0.235 -0.1" rpy="0 0 0"/>
+  <parent link="chassis"/>
+  <child link="left_wheel"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+<!--   right_wheel   -->
+<link name="right_wheel">
+  <inertial>
+    <origin xyz="0.0 -0.24 0.1" rpy="-${pi/2} 0 0"/>
+    <mass value="1.331238171412323"/>
+    <inertia ixx="0.003087" iyy="0.005539" izz="0.003087" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 -0.24 0.1" rpy="-${pi/2} 0 0"/>
+    <geometry>
+      <mesh filename="package://SMART-TROLLEY_V5_description/meshes/right_wheel_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="black"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 -0.24 0.1" rpy="-${pi/2} 0 0"/>
+    <geometry>
+      <mesh filename="package://SMART-TROLLEY_V5_description/meshes/right_wheel_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+<joint name="joint_rh" type="continuous">
+  <origin xyz="0.0 0.235 -0.1" rpy="0 0 0"/>
+  <parent link="chassis"/>
+  <child link="right_wheel"/>
+  <axis xyz="0.0 -1.0 0.0"/>
+</joint>
+<!--   castor_wheel   -->
+<link name="caster_wheel">
+  <inertial>
+    <origin xyz="-0.509 0 0.115842 " rpy="0 0 0"/>
+    <mass value="0.6481262723988421"/>
+    <inertia ixx="0.000784" iyy="0.000784" izz="0.000784" ixy="0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.509 0 0.115842 " rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://SMART-TROLLEY_V5_description/meshes/caster_wheel.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+  <origin xyz="-0.509 0 0.115842 " rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://SMART-TROLLEY_V5_description/meshes/caster_wheel.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+<joint name="joint_castor" type="fixed">
+  <origin xyz="-0.509 0 0.115842 " rpy="0 0 0"/>
+  <parent link="chassis"/>
+  <child link="caster_wheel"/>
+</joint>
+<!--   camera   -->
+<link name="camera">
+  <inertial>
+    <origin xyz="0.0 0.0 0.51" rpy="0 0 0"/>
+    <mass value="0.05704475707361008"/>
+    <inertia ixx="2.7e-05" iyy="9e-06" izz="2.6e-05" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 0.0 0.51" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://SMART-TROLLEY_V5_description/meshes/camera.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="black"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 0.0 0.51" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://SMART-TROLLEY_V5_description/meshes/camera.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+<joint name="joint-camera_to_chassis" type="fixed">
+  <origin xyz="0.0 0.0 0.51" rpy="0 0 0"/>
+  <parent link="chassis"/>
+  <child link="camera"/>
+</joint>
+</robot>

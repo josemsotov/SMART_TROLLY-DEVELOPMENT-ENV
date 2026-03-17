@@ -1,0 +1,61 @@
+# WSL2 Configuration File
+# Location: C:\Users\<YourWindowsUsername>\.wslconfig
+# 
+# This file optimizes WSL2 for ROS2 robotics simulation
+# After editing, restart WSL2 with: wsl --shutdown
+
+[wsl2]
+
+# CPU allocation (number of logical processors)
+# Recommended: 8 cores for simulation workloads
+processors=8
+
+# RAM allocation (in GB)
+# Recommended: 16GB for Gazebo + ROS2 (adjust based on host RAM)
+memory=16GB
+
+# Swap allocation
+# Recommended: Half of memory allocation
+swap=8GB
+
+# Swap file location (optional - change drive if needed)
+# swapFile=D:\\wsl-swap.vhdx
+
+# Enable nested virtualization (for Docker, etc.)
+nestedVirtualization=true
+
+# Network mode (Windows 11 22H2+)
+# Use 'mirrored' for better network performance
+# networkingMode=mirrored
+
+# Localhost forwarding
+# Keeps ports accessible from Windows
+localhostForwarding=true
+
+# Kernel command line parameters
+# Increase inotify limits for file watching
+kernelCommandLine = "sysctl.fs.inotify.max_user_watches=524288"
+
+# Auto-reclaim memory
+# WSL2 automatically returns memory to Windows when idle
+autoMemoryReclaim=gradual
+
+# ============================================
+# RECOMMENDATIONS BY HOST RAM:
+# ============================================
+# 
+# Host 16GB:  memory=8GB,  swap=4GB,  processors=4-6
+# Host 32GB:  memory=16GB, swap=8GB,  processors=6-8
+# Host 64GB:  memory=32GB, swap=16GB, processors=8-12
+#
+# ============================================
+# HOW TO APPLY:
+# ============================================
+# 
+# 1. Copy this file to: C:\Users\<YourUsername>\.wslconfig
+# 2. Edit values based on your system
+# 3. In PowerShell (as Administrator):
+#    wsl --shutdown
+# 4. Restart WSL2:
+#    wsl
+# 
